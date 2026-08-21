@@ -1,0 +1,4157 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+
+<meta charset="UTF-8">
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#333333">
+
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+>
+
+<meta
+    name="description"
+    content="Mtoto Salama Tanzania - Elimu kuhusu haki, ulinzi na usalama wa mtoto."
+>
+
+<title>Mtoto Salama Tanzania</title>
+
+<style>
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root{
+
+    --dark:#333333;
+    --dark-2:#252525;
+
+    --yellow:#ffd000;
+    --yellow-light:#fff8cf;
+
+    --white:#ffffff;
+    --light:#f5f6f7;
+
+    --gray:#777777;
+
+    --border:#e5e5e5;
+
+    --danger:#d64545;
+
+    --header-height:68px;
+    --bottom-height:72px;
+
+    --content-width:1180px;
+
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*,
+*::before,
+*::after{
+
+    margin:0;
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+html{
+
+    width:100%;
+
+    overflow-x:hidden;
+
+    scroll-behavior:smooth;
+
+}
+
+
+body{
+
+    width:100%;
+
+    min-width:0;
+
+    min-height:100vh;
+    min-height:100dvh;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:var(--light);
+
+    color:var(--dark);
+
+    overflow-x:hidden;
+
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+
+}
+
+
+button,
+input{
+
+    font:inherit;
+
+}
+
+
+button{
+
+    -webkit-tap-highlight-color:transparent;
+
+}
+
+
+img{
+
+    max-width:100%;
+
+    height:auto;
+
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app{
+
+    width:100%;
+
+    min-height:100vh;
+    min-height:100dvh;
+
+    overflow-x:hidden;
+
+    background:var(--white);
+
+}
+
+
+/* =========================================================
+   WELCOME SCREEN
+========================================================= */
+
+#welcomeScreen{
+
+    width:100%;
+
+    min-height:100vh;
+    min-height:100dvh;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:
+
+        max(24px,env(safe-area-inset-top))
+
+        max(18px,env(safe-area-inset-right))
+
+        max(24px,env(safe-area-inset-bottom))
+
+        max(18px,env(safe-area-inset-left));
+
+    background:
+
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(255,208,0,.95) 0,
+            rgba(255,208,0,.95) 10%,
+            transparent 10.5%
+        ),
+
+        linear-gradient(
+            145deg,
+            #333333,
+            #202020
+        );
+
+    color:white;
+
+    overflow:hidden;
+
+}
+
+
+.welcome-content{
+
+    width:100%;
+
+    max-width:1050px;
+
+    display:grid;
+
+    grid-template-columns:
+        minmax(0,1fr)
+        minmax(0,1fr);
+
+    align-items:center;
+
+    gap:
+        clamp(30px,6vw,80px);
+
+}
+
+
+/* =========================================================
+   WELCOME ILLUSTRATION
+========================================================= */
+
+.welcome-illustration{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-width:0;
+
+}
+
+
+.shield{
+
+    width:
+        clamp(150px,25vw,280px);
+
+    aspect-ratio:1;
+
+    border-radius:50%;
+
+    background:var(--yellow);
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:
+        clamp(65px,9vw,115px);
+
+    flex-shrink:0;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.4);
+
+}
+
+
+/* =========================================================
+   WELCOME TEXT
+========================================================= */
+
+.welcome-text{
+
+    min-width:0;
+
+}
+
+
+.welcome-text small{
+
+    display:inline-block;
+
+    max-width:100%;
+
+    background:
+        rgba(255,208,0,.14);
+
+    color:var(--yellow);
+
+    padding:8px 13px;
+
+    border-radius:30px;
+
+    font-size:
+        clamp(9px,1.5vw,12px);
+
+    font-weight:bold;
+
+    margin-bottom:18px;
+
+}
+
+
+.welcome-text h1{
+
+    font-size:
+        clamp(38px,6vw,72px);
+
+    line-height:.98;
+
+    margin-bottom:18px;
+
+}
+
+
+.welcome-text h1 span{
+
+    color:var(--yellow);
+
+}
+
+
+.welcome-text h2{
+
+    font-size:
+        clamp(17px,2.5vw,26px);
+
+    line-height:1.3;
+
+    margin-bottom:16px;
+
+    font-weight:400;
+
+}
+
+
+.welcome-text p{
+
+    color:#d5d5d5;
+
+    font-size:
+        clamp(13px,1.5vw,15px);
+
+    line-height:1.8;
+
+    max-width:560px;
+
+    margin-bottom:26px;
+
+}
+
+
+.start-btn{
+
+    width:auto;
+
+    min-height:50px;
+
+    border:none;
+
+    background:var(--yellow);
+
+    color:var(--dark);
+
+    padding:14px 25px;
+
+    border-radius:14px;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:
+
+        transform .2s ease,
+
+        box-shadow .2s ease;
+
+    box-shadow:
+
+        0 10px 30px
+        rgba(255,208,0,.2);
+
+}
+
+
+.start-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+
+        0 15px 35px
+        rgba(255,208,0,.3);
+
+}
+
+
+.start-btn:active{
+
+    transform:scale(.98);
+
+}
+
+
+.welcome-note{
+
+    margin-top:20px;
+
+    font-size:11px;
+
+    line-height:1.5;
+
+    color:#999;
+
+}
+
+
+/* =========================================================
+   MAIN APP
+========================================================= */
+
+#mainApp{
+
+    display:none;
+
+    width:100%;
+
+    min-height:100vh;
+    min-height:100dvh;
+
+    background:var(--light);
+
+    overflow-x:hidden;
+
+}
+
+
+#mainApp.active{
+
+    display:block;
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.app-header{
+
+    width:100%;
+
+    height:var(--header-height);
+
+    background:var(--dark);
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:
+
+        0
+
+        max(15px,env(safe-area-inset-right))
+
+        0
+
+        max(15px,env(safe-area-inset-left));
+
+    position:sticky;
+
+    top:0;
+
+    z-index:100;
+
+}
+
+
+.brand{
+
+    min-width:0;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+
+.brand-icon{
+
+    width:40px;
+
+    height:40px;
+
+    background:var(--yellow);
+
+    color:var(--dark);
+
+    border-radius:11px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:21px;
+
+    flex-shrink:0;
+
+}
+
+
+.brand h2{
+
+    font-size:15px;
+
+    line-height:1.2;
+
+    white-space:nowrap;
+
+}
+
+
+.brand p{
+
+    font-size:9px;
+
+    color:#aaa;
+
+    margin-top:2px;
+
+}
+
+
+.menu-button{
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    background:#444;
+
+    color:white;
+
+    border-radius:11px;
+
+    font-size:21px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+    flex-shrink:0;
+
+}
+
+
+/* =========================================================
+   SCREEN SYSTEM
+========================================================= */
+
+.screen{
+
+    display:none;
+
+    width:100%;
+
+    min-height:
+
+        calc(100vh - var(--header-height));
+
+    min-height:
+
+        calc(100dvh - var(--header-height));
+
+    padding:
+
+        20px
+
+        max(15px,env(safe-area-inset-right))
+
+        calc(
+            var(--bottom-height)
+            + 35px
+            + env(safe-area-inset-bottom)
+        )
+
+        max(15px,env(safe-area-inset-left));
+
+    overflow-x:hidden;
+
+}
+
+
+.screen.active{
+
+    display:block;
+
+    animation:
+        screenIn .25s ease;
+
+}
+
+
+@keyframes screenIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(8px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* =========================================================
+   HOME
+========================================================= */
+
+.home-container{
+
+    width:100%;
+
+    max-width:var(--content-width);
+
+    margin:0 auto;
+
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+
+    width:100%;
+
+    background:var(--dark);
+
+    color:white;
+
+    border-radius:
+        clamp(18px,3vw,28px);
+
+    padding:
+        clamp(22px,4vw,45px);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:25px;
+
+    overflow:hidden;
+
+    position:relative;
+
+    isolation:isolate;
+
+}
+
+
+.hero::after{
+
+    content:"";
+
+    width:
+        clamp(130px,20vw,220px);
+
+    aspect-ratio:1;
+
+    border-radius:50%;
+
+    background:var(--yellow);
+
+    position:absolute;
+
+    right:
+        clamp(-100px,-7vw,-60px);
+
+    top:
+        clamp(-100px,-7vw,-60px);
+
+    opacity:.9;
+
+    z-index:-1;
+
+}
+
+
+.hero-content{
+
+    min-width:0;
+
+    position:relative;
+
+    z-index:2;
+
+    max-width:700px;
+
+}
+
+
+.hero-content small{
+
+    color:var(--yellow);
+
+    font-weight:bold;
+
+    font-size:11px;
+
+}
+
+
+.hero-content h1{
+
+    font-size:
+        clamp(24px,4vw,40px);
+
+    line-height:1.15;
+
+    margin:
+        10px 0 12px;
+
+}
+
+
+.hero-content p{
+
+    color:#ddd;
+
+    line-height:1.7;
+
+    font-size:
+        clamp(13px,1.6vw,14px);
+
+}
+
+
+.hero-icon{
+
+    width:
+        clamp(75px,11vw,120px);
+
+    aspect-ratio:1;
+
+    flex:0 0 auto;
+
+    position:relative;
+
+    z-index:2;
+
+    border-radius:50%;
+
+    background:var(--yellow);
+
+    color:var(--dark);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:
+        clamp(35px,5vw,55px);
+
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-box{
+
+    width:100%;
+
+    margin:
+        clamp(18px,3vw,25px)
+        0;
+
+    position:relative;
+
+}
+
+
+.search-box input{
+
+    width:100%;
+
+    min-width:0;
+
+    height:52px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:15px;
+
+    padding:
+        0 16px 0 47px;
+
+    outline:none;
+
+    font-size:14px;
+
+    color:var(--dark);
+
+    background:white;
+
+    box-shadow:
+        0 2px 10px
+        rgba(0,0,0,.02);
+
+    -webkit-appearance:none;
+
+    appearance:none;
+
+}
+
+
+.search-box input:focus{
+
+    border-color:var(--yellow);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(255,208,0,.12);
+
+}
+
+
+.search-box span{
+
+    position:absolute;
+
+    left:17px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-size:17px;
+
+    pointer-events:none;
+
+}
+
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+
+.section-heading{
+
+    width:100%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    margin:
+        22px 0 14px;
+
+}
+
+
+.section-heading h3{
+
+    font-size:
+        clamp(17px,2vw,20px);
+
+    line-height:1.3;
+
+}
+
+
+.section-heading span{
+
+    font-size:11px;
+
+    color:#888;
+
+    white-space:nowrap;
+
+}
+
+
+/* =========================================================
+   TOPIC GRID
+========================================================= */
+
+.topic-grid{
+
+    width:100%;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+    gap:
+        clamp(9px,2vw,15px);
+
+}
+
+
+.topic-card{
+
+    min-width:0;
+
+    background:white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        clamp(14px,2vw,18px);
+
+    padding:
+        clamp(14px,2vw,20px);
+
+    cursor:pointer;
+
+    transition:
+
+        transform .2s ease,
+
+        border-color .2s ease,
+
+        box-shadow .2s ease;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+.topic-card:hover{
+
+    transform:translateY(-3px);
+
+    border-color:var(--yellow);
+
+    box-shadow:
+        0 12px 30px
+        rgba(0,0,0,.07);
+
+}
+
+
+.topic-card:active{
+
+    transform:scale(.98);
+
+}
+
+
+.topic-number{
+
+    position:absolute;
+
+    right:12px;
+
+    top:12px;
+
+    font-size:10px;
+
+    color:#bbb;
+
+}
+
+
+.topic-icon{
+
+    width:
+        clamp(40px,6vw,46px);
+
+    aspect-ratio:1;
+
+    border-radius:12px;
+
+    background:var(--yellow-light);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:
+        clamp(19px,3vw,23px);
+
+    margin-bottom:12px;
+
+}
+
+
+.topic-card h4{
+
+    font-size:
+        clamp(12px,1.7vw,15px);
+
+    line-height:1.35;
+
+    margin-bottom:6px;
+
+}
+
+
+.topic-card p{
+
+    color:#777;
+
+    font-size:
+        clamp(10px,1.5vw,12px);
+
+    line-height:1.6;
+
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.content-container{
+
+    width:100%;
+
+    max-width:920px;
+
+    margin:0 auto;
+
+}
+
+
+.back-button{
+
+    min-height:44px;
+
+    border:none;
+
+    background:white;
+
+    border:
+        1px solid var(--border);
+
+    padding:
+        10px 15px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    margin-bottom:18px;
+
+    color:var(--dark);
+
+    font-weight:bold;
+
+    font-size:13px;
+
+}
+
+
+.content-hero{
+
+    width:100%;
+
+    background:var(--dark);
+
+    color:white;
+
+    border-radius:
+        clamp(18px,3vw,24px);
+
+    padding:
+        clamp(22px,4vw,30px);
+
+    margin-bottom:18px;
+
+    overflow:hidden;
+
+}
+
+
+.content-hero-icon{
+
+    width:52px;
+
+    height:52px;
+
+    background:var(--yellow);
+
+    color:var(--dark);
+
+    border-radius:14px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:26px;
+
+    margin-bottom:15px;
+
+}
+
+
+.content-hero h1{
+
+    font-size:
+        clamp(24px,5vw,38px);
+
+    line-height:1.15;
+
+    margin-bottom:8px;
+
+}
+
+
+.content-hero p{
+
+    color:#ccc;
+
+    font-size:
+        clamp(12px,2vw,14px);
+
+    line-height:1.6;
+
+}
+
+
+/* =========================================================
+   ARTICLE
+========================================================= */
+
+.article{
+
+    width:100%;
+
+    background:white;
+
+    border-radius:
+        clamp(17px,3vw,20px);
+
+    padding:
+        clamp(19px,4vw,38px);
+
+    border:
+        1px solid var(--border);
+
+    overflow:hidden;
+
+}
+
+
+.article h2{
+
+    font-size:
+        clamp(18px,3vw,21px);
+
+    line-height:1.35;
+
+    margin:
+        22px 0 10px;
+
+}
+
+
+.article h2:first-child{
+
+    margin-top:0;
+
+}
+
+
+.article p{
+
+    color:#555;
+
+    font-size:
+        clamp(13px,1.8vw,15px);
+
+    line-height:1.85;
+
+    margin-bottom:14px;
+
+}
+
+
+.article ul{
+
+    padding-left:
+        clamp(18px,4vw,23px);
+
+    margin:
+        10px 0 20px;
+
+}
+
+
+.article li{
+
+    color:#555;
+
+    font-size:
+        clamp(13px,1.7vw,14px);
+
+    line-height:1.8;
+
+    margin-bottom:7px;
+
+}
+
+
+.article strong{
+
+    color:var(--dark);
+
+}
+
+
+.info-box{
+
+    width:100%;
+
+    background:var(--yellow-light);
+
+    border-left:
+        4px solid var(--yellow);
+
+    padding:
+        clamp(14px,3vw,18px);
+
+    border-radius:12px;
+
+    margin:
+        18px 0;
+
+}
+
+
+.info-box strong{
+
+    display:block;
+
+    margin-bottom:6px;
+
+    font-size:14px;
+
+}
+
+
+/* =========================================================
+   CONTENT NAVIGATION
+========================================================= */
+
+.content-navigation{
+
+    width:100%;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+    gap:10px;
+
+    margin-top:18px;
+
+}
+
+
+.content-navigation button{
+
+    min-width:0;
+
+    min-height:48px;
+
+    border:none;
+
+    padding:
+        11px 10px;
+
+    border-radius:13px;
+
+    background:var(--dark);
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:
+        clamp(10px,1.8vw,13px);
+
+    font-weight:bold;
+
+}
+
+
+.content-navigation button:last-child{
+
+    background:var(--yellow);
+
+    color:var(--dark);
+
+}
+
+
+.content-navigation button:disabled{
+
+    opacity:.45;
+
+    cursor:not-allowed;
+
+}
+
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.about-box{
+
+    width:100%;
+
+    background:white;
+
+    border-radius:
+        clamp(17px,3vw,20px);
+
+    padding:
+        clamp(20px,4vw,30px);
+
+    border:
+        1px solid var(--border);
+
+}
+
+
+.about-box h2{
+
+    font-size:
+        clamp(19px,3vw,23px);
+
+    margin-bottom:14px;
+
+}
+
+
+.about-box p{
+
+    color:#555;
+
+    font-size:
+        clamp(13px,1.8vw,14px);
+
+    line-height:1.85;
+
+    margin-bottom:14px;
+
+}
+
+
+/* =========================================================
+   BOTTOM NAV
+========================================================= */
+
+.bottom-nav{
+
+    position:fixed;
+
+    left:0;
+    right:0;
+    bottom:0;
+
+    width:100%;
+
+    height:
+        calc(
+            var(--bottom-height)
+            + env(safe-area-inset-bottom)
+        );
+
+    padding-bottom:
+        env(safe-area-inset-bottom);
+
+    background:
+        rgba(51,51,51,.98);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    z-index:200;
+
+    box-shadow:
+        0 -5px 25px
+        rgba(0,0,0,.15);
+
+    backdrop-filter:blur(10px);
+
+    -webkit-backdrop-filter:blur(10px);
+
+}
+
+
+.bottom-inner{
+
+    width:100%;
+
+    max-width:650px;
+
+    height:var(--bottom-height);
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(5,minmax(0,1fr));
+
+    align-items:center;
+
+}
+
+
+.nav-item{
+
+    width:100%;
+
+    height:100%;
+
+    border:none;
+
+    background:transparent;
+
+    color:#999;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:4px;
+
+    font-size:
+        clamp(9px,1.8vw,10px);
+
+    cursor:pointer;
+
+    min-width:0;
+
+}
+
+
+.nav-item span:first-child{
+
+    font-size:
+        clamp(18px,4vw,21px);
+
+    line-height:1;
+
+}
+
+
+.nav-item span:last-child{
+
+    white-space:nowrap;
+
+}
+
+
+.nav-item.active{
+
+    color:var(--yellow);
+
+}
+
+
+/* =========================================================
+   SIDE MENU
+========================================================= */
+
+.overlay{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+        rgba(0,0,0,.58);
+
+    z-index:500;
+
+}
+
+
+.overlay.show{
+
+    display:block;
+
+}
+
+
+.side-menu{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:
+        min(340px,88vw);
+
+    max-width:100%;
+
+    height:100vh;
+    height:100dvh;
+
+    background:var(--dark);
+
+    color:white;
+
+    z-index:600;
+
+    padding:
+
+        max(22px,env(safe-area-inset-top))
+
+        18px
+
+        max(25px,env(safe-area-inset-bottom))
+
+        18px;
+
+    transform:
+        translateX(-105%);
+
+    transition:
+        transform .28s ease;
+
+    overflow-y:auto;
+
+    overscroll-behavior:contain;
+
+    -webkit-overflow-scrolling:touch;
+
+}
+
+
+.side-menu.open{
+
+    transform:translateX(0);
+
+}
+
+
+.side-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+
+.side-header h2{
+
+    font-size:20px;
+
+}
+
+
+.close-menu{
+
+    border:none;
+
+    background:#444;
+
+    color:white;
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:10px;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+}
+
+
+.menu-link{
+
+    width:100%;
+
+    min-height:46px;
+
+    border:none;
+
+    background:transparent;
+
+    color:#ddd;
+
+    padding:11px 12px;
+
+    border-radius:10px;
+
+    display:flex;
+
+    gap:12px;
+
+    align-items:center;
+
+    text-align:left;
+
+    cursor:pointer;
+
+    margin-bottom:4px;
+
+    font-size:13px;
+
+}
+
+
+.menu-link:hover{
+
+    background:#444;
+
+    color:var(--yellow);
+
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
+
+@media(max-width:359px){
+
+    :root{
+
+        --header-height:64px;
+        --bottom-height:66px;
+
+    }
+
+
+    .app-header{
+
+        height:64px;
+
+    }
+
+
+    .brand-icon{
+
+        width:36px;
+        height:36px;
+
+        border-radius:10px;
+
+        font-size:19px;
+
+    }
+
+
+    .brand h2{
+
+        font-size:13px;
+
+    }
+
+
+    .brand p{
+
+        font-size:8px;
+
+    }
+
+
+    .menu-button{
+
+        width:38px;
+        height:38px;
+
+        font-size:19px;
+
+    }
+
+
+    .screen{
+
+        padding-top:15px;
+
+    }
+
+
+    .hero{
+
+        padding:19px;
+
+    }
+
+
+    .hero-icon{
+
+        display:none;
+
+    }
+
+
+    .topic-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .topic-card{
+
+        display:grid;
+
+        grid-template-columns:
+            45px minmax(0,1fr);
+
+        column-gap:12px;
+
+        padding:14px;
+
+    }
+
+
+    .topic-icon{
+
+        grid-row:span 2;
+
+        margin-bottom:0;
+
+    }
+
+
+    .topic-card h4{
+
+        align-self:end;
+
+    }
+
+
+    .topic-card p{
+
+        align-self:start;
+
+    }
+
+
+    .topic-number{
+
+        display:none;
+
+    }
+
+
+    .content-navigation{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .content-navigation button{
+
+        width:100%;
+
+    }
+
+
+    .nav-item span:last-child{
+
+        font-size:8px;
+
+    }
+
+}
+
+
+/* =========================================================
+   PHONES
+========================================================= */
+
+@media(min-width:360px) and (max-width:599px){
+
+    .welcome-content{
+
+        grid-template-columns:1fr;
+
+        gap:22px;
+
+        text-align:center;
+
+    }
+
+
+    .welcome-illustration{
+
+        order:-1;
+
+    }
+
+
+    .shield{
+
+        width:145px;
+
+    }
+
+
+    .welcome-text p{
+
+        margin-left:auto;
+
+        margin-right:auto;
+
+    }
+
+
+    .start-btn{
+
+        width:100%;
+
+        min-height:52px;
+
+    }
+
+
+    .hero-icon{
+
+        display:none;
+
+    }
+
+
+    .topic-grid{
+
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+
+    }
+
+
+    .topic-card{
+
+        min-height:170px;
+
+    }
+
+}
+
+
+/* =========================================================
+   LANDSCAPE PHONE
+========================================================= */
+
+@media(max-width:767px) and (orientation:landscape){
+
+    #welcomeScreen{
+
+        overflow-y:auto;
+
+        align-items:flex-start;
+
+        padding-top:25px;
+
+        padding-bottom:25px;
+
+    }
+
+
+    .welcome-content{
+
+        grid-template-columns:
+            minmax(130px,.7fr)
+            minmax(0,1.3fr);
+
+        gap:25px;
+
+        text-align:left;
+
+    }
+
+
+    .welcome-illustration{
+
+        order:0;
+
+    }
+
+
+    .shield{
+
+        width:min(180px,40vh);
+
+    }
+
+
+    .welcome-text h1{
+
+        font-size:38px;
+
+    }
+
+
+    .welcome-text p{
+
+        font-size:12px;
+
+        line-height:1.55;
+
+    }
+
+
+    .start-btn{
+
+        width:auto;
+
+    }
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media(min-width:600px){
+
+    .screen{
+
+        padding-left:
+            clamp(20px,5vw,45px);
+
+        padding-right:
+            clamp(20px,5vw,45px);
+
+    }
+
+
+    .topic-grid{
+
+        grid-template-columns:
+            repeat(3,minmax(0,1fr));
+
+    }
+
+
+    .hero-icon{
+
+        display:flex;
+
+    }
+
+}
+
+
+/* =========================================================
+   SMALL LAPTOP
+========================================================= */
+
+@media(min-width:900px){
+
+    .screen{
+
+        padding-left:
+            clamp(35px,6vw,70px);
+
+        padding-right:
+            clamp(35px,6vw,70px);
+
+    }
+
+
+    .topic-grid{
+
+        grid-template-columns:
+            repeat(4,minmax(0,1fr));
+
+    }
+
+}
+
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media(min-width:1200px){
+
+    .screen{
+
+        padding-left:80px;
+
+        padding-right:80px;
+
+    }
+
+
+    .home-container{
+
+        max-width:1180px;
+
+    }
+
+
+    .content-container{
+
+        max-width:920px;
+
+    }
+
+}
+
+
+/* =========================================================
+   TOUCH DEVICES
+========================================================= */
+
+@media(hover:none){
+
+    .topic-card:hover{
+
+        transform:none;
+
+        border-color:var(--border);
+
+        box-shadow:none;
+
+    }
+
+
+    .start-btn:hover{
+
+        transform:none;
+
+    }
+
+
+    .menu-link:hover{
+
+        background:transparent;
+
+        color:#ddd;
+
+    }
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+button:focus-visible,
+input:focus-visible{
+
+    outline:
+        3px solid
+        rgba(255,208,0,.45);
+
+    outline-offset:2px;
+
+}
+
+
+/* =========================================================
+   PREVENT OVERFLOW
+========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li,
+button,
+span{
+
+    overflow-wrap:anywhere;
+
+}
+
+
+.screen,
+.home-container,
+.content-container,
+.article,
+.about-box,
+.hero,
+.topic-grid,
+.topic-card{
+
+    min-width:0;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+<!-- =====================================================
+     WELCOME SCREEN
+===================================================== -->
+
+<section id="welcomeScreen">
+
+
+    <div class="welcome-content">
+
+
+        <div class="welcome-illustration">
+
+            <div class="shield">
+
+                🛡️
+
+            </div>
+
+        </div>
+
+
+        <div class="welcome-text">
+
+
+            <small>
+
+                🇹🇿 ELIMU • ULINZI • USALAMA
+
+            </small>
+
+
+            <h1>
+
+                Mtoto <span>Salama</span>
+
+            </h1>
+
+
+            <h2>
+
+                Ulinzi na Usalama wa Mtoto Tanzania
+
+            </h2>
+
+
+            <p>
+
+                Karibu kwenye programu inayolenga kutoa
+                elimu kuhusu haki za mtoto, ulinzi dhidi
+                ya ukatili, usalama wa mtoto nyumbani,
+                shuleni, kwenye jamii na katika matumizi
+                ya teknolojia.
+
+            </p>
+
+
+            <button
+                class="start-btn"
+                onclick="startApp()">
+
+                ANZA SASA →
+
+            </button>
+
+
+            <div class="welcome-note">
+
+                Kila mtoto ana haki ya kuishi,
+                kukua, kujifunza na kulindwa.
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     MAIN APP
+===================================================== -->
+
+<div id="mainApp">
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="app-header">
+
+
+    <div class="brand">
+
+
+        <div class="brand-icon">
+
+            🛡️
+
+        </div>
+
+
+        <div>
+
+            <h2>
+
+                Mtoto Salama
+
+            </h2>
+
+            <p>
+
+                Tanzania
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <button
+        class="menu-button"
+        onclick="openMenu()">
+
+        ☰
+
+    </button>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     HOME
+===================================================== -->
+
+<section
+    id="homeScreen"
+    class="screen active">
+
+
+    <div class="home-container">
+
+
+        <div class="hero">
+
+
+            <div class="hero-content">
+
+
+                <small>
+
+                    KARIBU MTOTO SALAMA
+
+                </small>
+
+
+                <h1>
+
+                    Jifunze. Linda. Ripoti.
+
+                </h1>
+
+
+                <p>
+
+                    Fahamu haki za mtoto na jinsi
+                    wazazi, walimu, walezi na jamii
+                    wanavyoweza kushiriki katika
+                    kuhakikisha kila mtoto anakua
+                    katika mazingira salama.
+
+                </p>
+
+
+            </div>
+
+
+            <div class="hero-icon">
+
+                🧒
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+
+            <span>🔍</span>
+
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Tafuta mada..."
+                oninput="searchTopics()">
+
+
+        </div>
+
+
+
+        <!-- SECTION -->
+
+        <div class="section-heading">
+
+
+            <h3>
+
+                Mada za Kujifunza
+
+            </h3>
+
+
+            <span>
+
+                Mada 10
+
+            </span>
+
+
+        </div>
+
+
+
+        <!-- TOPICS -->
+
+        <div
+            id="topicGrid"
+            class="topic-grid">
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     CONTENT SCREEN
+===================================================== -->
+
+<section
+    id="contentScreen"
+    class="screen">
+
+
+    <div class="content-container">
+
+
+        <button
+            class="back-button"
+            onclick="showScreen('homeScreen')">
+
+            ← Rudi kwenye Mada
+
+        </button>
+
+
+        <div id="contentArea"></div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     ABOUT SCREEN
+===================================================== -->
+
+<section
+    id="aboutScreen"
+    class="screen">
+
+
+    <div class="content-container">
+
+
+        <div class="content-hero">
+
+
+            <div class="content-hero-icon">
+
+                ℹ️
+
+            </div>
+
+
+            <h1>
+
+                Kuhusu App
+
+            </h1>
+
+
+            <p>
+
+                Mtoto Salama Tanzania
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="about-box">
+
+
+            <h2>
+
+                Kuhusu Mtoto Salama
+
+            </h2>
+
+
+            <p>
+
+                Mtoto Salama ni programu ya elimu
+                inayolenga kuongeza uelewa kuhusu
+                haki, usalama na ulinzi wa watoto
+                nchini Tanzania.
+
+            </p>
+
+
+            <p>
+
+                Programu hii inalenga kuwasaidia
+                wazazi, walezi, walimu, watoto na
+                jamii kuelewa namna ya kutambua
+                hatari, kuzuia ukatili na kutafuta
+                msaada pale mtoto anapokuwa katika
+                mazingira hatarishi.
+
+            </p>
+
+
+            <div class="info-box">
+
+
+                <strong>
+
+                    Ujumbe wetu
+
+                </strong>
+
+
+                Kila mtoto anastahili kuheshimiwa,
+                kusikilizwa, kulindwa na kupewa
+                nafasi ya kukua katika mazingira
+                salama.
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     BOTTOM NAVIGATION
+===================================================== -->
+
+<nav class="bottom-nav">
+
+
+    <div class="bottom-inner">
+
+
+        <button
+            class="nav-item active"
+            onclick="
+                showScreen('homeScreen');
+                setActiveNav(this);
+            ">
+
+            <span>🏠</span>
+
+            <span>Mwanzo</span>
+
+        </button>
+
+
+
+        <button
+            class="nav-item"
+            onclick="
+                openContent('meaning');
+                setActiveNav(this);
+            ">
+
+            <span>📖</span>
+
+            <span>Jifunze</span>
+
+        </button>
+
+
+
+        <button
+            class="nav-item"
+            onclick="
+                openContent('rights');
+                setActiveNav(this);
+            ">
+
+            <span>⚖️</span>
+
+            <span>Haki</span>
+
+        </button>
+
+
+
+        <button
+            class="nav-item"
+            onclick="
+                openContent('report');
+                setActiveNav(this);
+            ">
+
+            <span>📞</span>
+
+            <span>Msaada</span>
+
+        </button>
+
+
+
+        <button
+            class="nav-item"
+            onclick="
+                showScreen('aboutScreen');
+                setActiveNav(this);
+            ">
+
+            <span>ℹ️</span>
+
+            <span>Kuhusu</span>
+
+        </button>
+
+
+    </div>
+
+
+</nav>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     OVERLAY
+===================================================== -->
+
+<div
+    id="overlay"
+    class="overlay"
+    onclick="closeMenu()">
+
+</div>
+
+
+
+<!-- =====================================================
+     SIDE MENU
+===================================================== -->
+
+<aside
+    id="sideMenu"
+    class="side-menu">
+
+
+    <div class="side-header">
+
+
+        <h2>
+
+            Menu
+
+        </h2>
+
+
+        <button
+            class="close-menu"
+            onclick="closeMenu()">
+
+            ×
+
+        </button>
+
+
+    </div>
+
+
+
+    <button
+        class="menu-link"
+        onclick="openContent('meaning')">
+
+        👶
+
+        Maana ya Mtoto
+
+    </button>
+
+
+    <button
+        class="menu-link"
+        onclick="openContent('rights')">
+
+        ⚖️
+
+        Haki za Mtoto
+
+    </button>
+
+
+    <button
+        class="menu-link"
+        onclick="openContent('protection')">
+
+        🛡️
+
+        Ulinzi wa Mtoto
+
+    </button>
+
+
+    <button
+        class="menu-link"
+        onclick="openContent('abuse')">
+
+        🚨
+
+        Aina za Ukatili
+
+    </button>
+
+
+    <button
+        class="menu-link"
+        onclick="openContent('safety')">
+
+        🏠
+
+        Usalama wa Mtoto
+
+    </button>
+
+
+    <button
+        class="menu-link"
+        onclick="openContent('online')">
+
+        📱
+
+        Usalama Mtandaoni
+
+    </button>
+
+
+    <button
+        class="menu-link"
+        onclick="openContent('danger')">
+
+        🔍
+
+        Dalili za Hatari
+
+    </button>
+
+
+    <button
+        class="menu-link"
+        onclick="openContent('prevention')">
+
+        ✋
+
+        Kuzuia Ukatili
+
+    </button>
+
+
+    <button
+        class="menu-link"
+        onclick="openContent('report')">
+
+        📞
+
+        Ripoti & Msaada
+
+    </button>
+
+
+    <button
+        class="menu-link"
+        onclick="openContent('responsibility')">
+
+        👥
+
+        Wajibu wa Jamii
+
+    </button>
+
+
+    <button
+        class="menu-link"
+        onclick="
+            showScreen('aboutScreen');
+            closeMenu();
+        ">
+
+        ℹ️
+
+        Kuhusu App
+
+    </button>
+
+
+</aside>
+
+
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   TOPICS DATA
+========================================================= */
+
+const topics = [
+
+    {
+        id:"meaning",
+        number:"01",
+        icon:"👶",
+        title:"Maana ya Mtoto",
+        short:
+            "Fahamu mtoto ni nani na kwa nini anahitaji ulinzi maalum."
+    },
+
+    {
+        id:"rights",
+        number:"02",
+        icon:"⚖️",
+        title:"Haki za Mtoto",
+        short:
+            "Jifunze haki za msingi ambazo kila mtoto anapaswa kupata."
+    },
+
+    {
+        id:"protection",
+        number:"03",
+        icon:"🛡️",
+        title:"Ulinzi wa Mtoto",
+        short:
+            "Elewa wajibu wa familia, shule, jamii na serikali."
+    },
+
+    {
+        id:"abuse",
+        number:"04",
+        icon:"🚨",
+        title:"Aina za Ukatili",
+        short:
+            "Tambua aina mbalimbali za ukatili dhidi ya mtoto."
+    },
+
+    {
+        id:"safety",
+        number:"05",
+        icon:"🏠",
+        title:"Usalama wa Mtoto",
+        short:
+            "Namna ya kuhakikisha mtoto yuko salama nyumbani na shuleni."
+    },
+
+    {
+        id:"online",
+        number:"06",
+        icon:"📱",
+        title:"Usalama Mtandaoni",
+        short:
+            "Mambo muhimu ya kumlinda mtoto katika dunia ya kidijitali."
+    },
+
+    {
+        id:"danger",
+        number:"07",
+        icon:"🔍",
+        title:"Dalili za Hatari",
+        short:
+            "Jinsi ya kutambua dalili zinazoonyesha mtoto anaweza kuwa hatarini."
+    },
+
+    {
+        id:"prevention",
+        number:"08",
+        icon:"✋",
+        title:"Kuzuia Ukatili",
+        short:
+            "Njia za kuzuia ukatili na kujenga mazingira salama."
+    },
+
+    {
+        id:"report",
+        number:"09",
+        icon:"📞",
+        title:"Ripoti & Msaada",
+        short:
+            "Jua namna ya kutafuta msaada mtoto anapokuwa katika hatari."
+    },
+
+    {
+        id:"responsibility",
+        number:"10",
+        icon:"👥",
+        title:"Wajibu wa Jamii",
+        short:
+            "Kila mtu ana nafasi katika kuhakikisha mtoto analindwa."
+    }
+
+];
+
+
+/* =========================================================
+   CONTENT DATA
+========================================================= */
+
+const contents = {
+
+meaning:{
+
+    icon:"👶",
+
+    title:"Maana ya Mtoto",
+
+    subtitle:
+        "Kumwelewa mtoto ni hatua ya kwanza ya kumlinda.",
+
+    body:`
+
+        <h2>Mtoto ni nani?</h2>
+
+        <p>
+            Mtoto ni mtu ambaye bado hajafikia umri wa utu
+            uzima unaotambuliwa na sheria. Kwa ujumla,
+            mikataba ya kimataifa ya haki za mtoto humtambua
+            mtoto kama mtu aliye chini ya umri wa miaka 18,
+            isipokuwa pale sheria inayomhusu mtoto inapotambua
+            utu uzima katika umri wa chini zaidi.
+        </p>
+
+        <p>
+            Mtoto si mtu mdogo tu anayehitaji chakula na
+            mavazi. Mtoto ni binadamu mwenye utu, hisia,
+            mahitaji, haki na maoni ambayo yanapaswa
+            kuheshimiwa.
+        </p>
+
+        <p>
+            Mtoto anahitaji mazingira yanayomwezesha kukua
+            kimwili, kiakili, kihisia, kijamii na kimaadili.
+        </p>
+
+        <div class="info-box">
+
+            <strong>
+                Kwa nini maana ya mtoto ni muhimu?
+            </strong>
+
+            Tunapomtambua mtoto kama mwenye haki,
+            tunatambua pia wajibu wetu wa kumlinda dhidi
+            ya ukatili, unyanyasaji, utelekezaji, ubaguzi
+            na mazingira mengine yanayoweza kuathiri
+            maisha na maendeleo yake.
+
+        </div>
+
+        <h2>Mtoto anahitaji nini?</h2>
+
+        <ul>
+
+            <li>
+                Upendo na malezi yenye heshima.
+            </li>
+
+            <li>
+                Chakula na mahitaji muhimu.
+            </li>
+
+            <li>
+                Huduma bora za afya.
+            </li>
+
+            <li>
+                Elimu na nafasi ya kujifunza.
+            </li>
+
+            <li>
+                Mazingira salama ya kuishi na kukua.
+            </li>
+
+            <li>
+                Kulindwa dhidi ya ukatili na unyanyasaji.
+            </li>
+
+            <li>
+                Kusikilizwa na kuheshimiwa.
+            </li>
+
+        </ul>
+
+    `
+},
+
+
+rights:{
+
+    icon:"⚖️",
+
+    title:"Haki za Mtoto",
+
+    subtitle:
+        "Kila mtoto ana haki ambazo zinapaswa kuheshimiwa na kulindwa.",
+
+    body:`
+
+        <h2>Haki za mtoto ni nini?</h2>
+
+        <p>
+            Haki za mtoto ni mambo ya msingi ambayo kila mtoto
+            anastahili kupata na kufurahia bila ubaguzi.
+            Haki hizi zinahusiana na maisha, maendeleo,
+            ulinzi na ushiriki wa mtoto katika mambo
+            yanayomhusu.
+        </p>
+
+        <h2>Haki muhimu za mtoto</h2>
+
+        <ul>
+
+            <li>
+                <strong>Haki ya kuishi:</strong>
+                Kila mtoto ana haki ya kuishi na kukua
+                katika mazingira yanayolinda maisha yake.
+            </li>
+
+            <li>
+                <strong>Haki ya jina na utaifa:</strong>
+                Mtoto anapaswa kutambulika na kuwa na jina
+                pamoja na utaifa kwa mujibu wa sheria.
+            </li>
+
+            <li>
+                <strong>Haki ya elimu:</strong>
+                Mtoto anapaswa kupata nafasi ya kupata elimu.
+            </li>
+
+            <li>
+                <strong>Haki ya afya:</strong>
+                Mtoto anahitaji huduma za afya zinazofaa
+                kwa ukuaji wake.
+            </li>
+
+            <li>
+                <strong>Haki ya malezi:</strong>
+                Mtoto anahitaji malezi, uangalizi na mazingira
+                yanayomsaidia kukua vizuri.
+            </li>
+
+            <li>
+                <strong>Haki ya ulinzi:</strong>
+                Mtoto anapaswa kulindwa dhidi ya ukatili,
+                unyanyasaji, utelekezaji na unyonyaji.
+            </li>
+
+            <li>
+                <strong>Haki ya kushiriki:</strong>
+                Mtoto anapaswa kusikilizwa na kupewa nafasi
+                ya kutoa maoni katika mambo yanayomhusu.
+            </li>
+
+        </ul>
+
+        <div class="info-box">
+
+            <strong>
+                Kumbuka
+            </strong>
+
+            Haki ya mtoto haiwezi kuwa sababu ya mtoto
+            kuachwa bila malezi au mwongozo. Watu wazima
+            wana wajibu wa kumsaidia mtoto kutumia haki
+            zake kwa usalama na kwa kuzingatia maslahi
+            yake bora.
+
+        </div>
+
+    `
+},
+
+
+protection:{
+
+    icon:"🛡️",
+
+    title:"Ulinzi wa Mtoto",
+
+    subtitle:
+        "Ulinzi wa mtoto ni jukumu la familia, jamii na mamlaka.",
+
+    body:`
+
+        <h2>Ulinzi wa mtoto ni nini?</h2>
+
+        <p>
+            Ulinzi wa mtoto unahusisha hatua zinazochukuliwa
+            kuhakikisha watoto wanalindwa dhidi ya vitendo,
+            watu au mazingira yanayoweza kusababisha madhara
+            kwa maisha, afya, maendeleo, usalama au utu wao.
+        </p>
+
+        <p>
+            Ulinzi hauanzi pale mtoto anapopata madhara pekee.
+            Unapaswa kuanza mapema kwa kujenga mazingira
+            salama, kutoa elimu, kusikiliza watoto na kuchukua
+            hatua pale dalili za hatari zinapoonekana.
+        </p>
+
+        <h2>Nani ana wajibu?</h2>
+
+        <ul>
+
+            <li>
+                <strong>Wazazi na walezi:</strong>
+                Kutoa malezi, uangalizi, upendo na mazingira salama.
+            </li>
+
+            <li>
+                <strong>Walimu:</strong>
+                Kujenga mazingira salama ya kujifunzia na
+                kuchukua taarifa za hatari kwa uzito.
+            </li>
+
+            <li>
+                <strong>Jamii:</strong>
+                Kuzuia vitendo vinavyoweza kumdhuru mtoto
+                na kuripoti hatari.
+            </li>
+
+            <li>
+                <strong>Serikali:</strong>
+                Kuweka na kutekeleza mifumo na sheria za
+                kulinda watoto.
+            </li>
+
+        </ul>
+
+    `
+},
+
+
+abuse:{
+
+    icon:"🚨",
+
+    title:"Aina za Ukatili",
+
+    subtitle:
+        "Kutambua ukatili husaidia kuuzuia na kutafuta msaada.",
+
+    body:`
+
+        <h2>Ukatili dhidi ya mtoto ni nini?</h2>
+
+        <p>
+            Ukatili dhidi ya mtoto ni kitendo au mwenendo
+            unaoweza kumsababishia mtoto madhara ya kimwili,
+            kihisia, kingono, kisaikolojia au kijamii.
+        </p>
+
+        <h2>Aina za ukatili</h2>
+
+        <ul>
+
+            <li>
+                <strong>Ukatili wa kimwili:</strong>
+                Kupiga, kuchoma, kumsukuma au kumdhuru
+                mtoto kwa namna nyingine.
+            </li>
+
+            <li>
+                <strong>Ukatili wa kihisia:</strong>
+                Kumdhalilisha, kumtisha, kumdharau au
+                kumfanya mtoto aishi katika hofu.
+            </li>
+
+            <li>
+                <strong>Ukatili wa kingono:</strong>
+                Kumhusisha mtoto katika vitendo vya kingono
+                au kumtumia kwa namna ya kingono.
+            </li>
+
+            <li>
+                <strong>Utelekezaji:</strong>
+                Kushindwa kumpa mtoto mahitaji na uangalizi
+                muhimu kwa kiwango kinachoweza kuhatarisha
+                maisha au maendeleo yake.
+            </li>
+
+            <li>
+                <strong>Unyonyaji:</strong>
+                Kumtumia mtoto kwa faida au kazi zinazoweza
+                kuhatarisha usalama, afya au maendeleo yake.
+            </li>
+
+        </ul>
+
+        <div class="info-box">
+
+            <strong>
+                Usinyamaze
+            </strong>
+
+            Mtoto akieleza kuwa amefanyiwa jambo linalomtisha
+            au kumdhuru, msikilize kwa utulivu, mhakikishie
+            kuwa yuko salama na tafuta msaada unaofaa.
+
+        </div>
+
+    `
+},
+
+
+safety:{
+
+    icon:"🏠",
+
+    title:"Usalama wa Mtoto",
+
+    subtitle:
+        "Mtoto anahitaji mazingira salama kila mahali.",
+
+    body:`
+
+        <h2>Usalama nyumbani</h2>
+
+        <p>
+            Nyumbani mtoto anapaswa kuwa katika mazingira
+            ambayo yanamlinda dhidi ya hatari za kimwili,
+            kihisia na aina nyingine za madhara.
+        </p>
+
+        <ul>
+
+            <li>
+                Weka mazingira ya nyumbani salama.
+            </li>
+
+            <li>
+                Mfundishe mtoto watu anaoweza kuwaamini.
+            </li>
+
+            <li>
+                Mfundishe mtoto kueleza jambo linalomtisha.
+            </li>
+
+            <li>
+                Usipuuze taarifa za mtoto kuhusu hatari.
+            </li>
+
+        </ul>
+
+        <h2>Usalama shuleni</h2>
+
+        <p>
+            Shule inapaswa kuwa mahali pa kujifunza na kukua
+            bila hofu ya ukatili, ubaguzi au unyanyasaji.
+        </p>
+
+        <ul>
+
+            <li>
+                Mtoto awe na mazingira salama ya kujifunzia.
+            </li>
+
+            <li>
+                Walimu wasikilize malalamiko ya watoto.
+            </li>
+
+            <li>
+                Uonevu na vitisho visipuuzwe.
+            </li>
+
+            <li>
+                Hatari kwa mtoto ziripotiwe kwa wahusika wanaofaa.
+            </li>
+
+        </ul>
+
+        <h2>Usalama katika jamii</h2>
+
+        <p>
+            Jamii yote ina wajibu wa kutengeneza mazingira
+            ambayo yanawaruhusu watoto kucheza, kujifunza
+            na kuishi bila vitisho visivyo vya lazima.
+        </p>
+
+    `
+},
+
+
+online:{
+
+    icon:"📱",
+
+    title:"Usalama Mtandaoni",
+
+    subtitle:
+        "Teknolojia ni muhimu, lakini mtoto anahitaji ulinzi pia.",
+
+    body:`
+
+        <h2>Kwa nini usalama mtandaoni ni muhimu?</h2>
+
+        <p>
+            Watoto wanatumia simu, kompyuta na mitandao
+            ya kijamii kwa kujifunza, kuwasiliana na
+            kuburudika. Pamoja na faida hizo, wanaweza
+            kukutana na watu au maudhui yanayoweza
+            kuwahatarisha.
+        </p>
+
+        <h2>Mambo ya kuzingatia</h2>
+
+        <ul>
+
+            <li>
+                Usishiriki taarifa binafsi na watu usiowajua.
+            </li>
+
+            <li>
+                Usitume picha binafsi kwa mtu usiyemwamini.
+            </li>
+
+            <li>
+                Usikubali kukutana na mtu wa mtandaoni bila
+                kumshirikisha mtu mzima unayemwamini.
+            </li>
+
+            <li>
+                Tumia nywila imara na usimpe mtu mwingine.
+            </li>
+
+            <li>
+                Block na report akaunti zinazokutisha
+                au kukunyanyasa.
+            </li>
+
+            <li>
+                Mwambie mzazi, mlezi au mtu mzima unayemwamini
+                unapokutana na jambo linalokutia hofu.
+            </li>
+
+        </ul>
+
+        <div class="info-box">
+
+            <strong>
+                Kanuni rahisi
+            </strong>
+
+            Kabla ya kushiriki taarifa, picha au kuwasiliana
+            na mtu usiyemjua, simama kwanza na fikiria
+            kama jambo hilo ni salama.
+
+        </div>
+
+    `
+},
+
+
+danger:{
+
+    icon:"🔍",
+
+    title:"Dalili za Hatari",
+
+    subtitle:
+        "Kumtambua mtoto anayehitaji msaada ni hatua muhimu.",
+
+    body:`
+
+        <h2>Dalili zinazoweza kuonekana</h2>
+
+        <p>
+            Mtoto anayepitia changamoto au ukatili anaweza
+            kuonyesha mabadiliko ya tabia au hali yake ya
+            kawaida. Dalili hizi hazimaanishi moja kwa moja
+            kuwa mtoto amefanyiwa ukatili, lakini zinapaswa
+            kuchukuliwa kwa umakini.
+        </p>
+
+        <ul>
+
+            <li>
+                Mabadiliko makubwa ya tabia.
+            </li>
+
+            <li>
+                Hofu isiyo ya kawaida.
+            </li>
+
+            <li>
+                Kujitenga na familia au marafiki.
+            </li>
+
+            <li>
+                Kupungua kwa mahudhurio au maendeleo shuleni.
+            </li>
+
+            <li>
+                Kuwa na huzuni au wasiwasi mkubwa.
+            </li>
+
+            <li>
+                Kulalamika kuhusu maumivu au majeraha yasiyoelezeka.
+            </li>
+
+            <li>
+                Kuwa na mabadiliko makubwa katika usingizi au kula.
+            </li>
+
+        </ul>
+
+        <div class="info-box">
+
+            <strong>
+                Muhimu
+            </strong>
+
+            Usimshutumu mtoto wala kumlazimisha kutoa
+            maelezo kwa vitisho. Msikilize kwa utulivu
+            na tafuta msaada unaofaa.
+
+        </div>
+
+    `
+},
+
+
+prevention:{
+
+    icon:"✋",
+
+    title:"Kuzuia Ukatili",
+
+    subtitle:
+        "Kuzuia ni bora kuliko kusubiri madhara yatokee.",
+
+    body:`
+
+        <h2>Namna ya kuzuia ukatili</h2>
+
+        <p>
+            Ulinzi wa mtoto unahitaji juhudi za pamoja.
+            Familia, shule, jamii na taasisi mbalimbali
+            zinaweza kuchukua hatua za kupunguza mazingira
+            yanayoweza kuhatarisha watoto.
+        </p>
+
+        <ul>
+
+            <li>
+                Wajenge watoto uwezo wa kueleza jambo
+                linalowatia hofu.
+            </li>
+
+            <li>
+                Wafundishe watoto kuhusu mipaka ya mwili wao.
+            </li>
+
+            <li>
+                Sikiliza mtoto bila kumdhalilisha au kumtisha.
+            </li>
+
+            <li>
+                Epuka matumizi ya adhabu za ukatili.
+            </li>
+
+            <li>
+                Weka mazingira salama nyumbani na shuleni.
+            </li>
+
+            <li>
+                Wafundishe watoto namna ya kutumia mtandao
+                kwa usalama.
+            </li>
+
+            <li>
+                Chukua taarifa za hatari kwa uzito.
+            </li>
+
+        </ul>
+
+        <h2>Malezi chanya</h2>
+
+        <p>
+            Malezi chanya yanahusisha mawasiliano mazuri,
+            kuweka mipaka inayoeleweka, kumfundisha mtoto
+            kwa uvumilivu na kutumia mbinu zisizo za ukatili
+            katika kumrekebisha mtoto.
+        </p>
+
+    `
+},
+
+
+report:{
+
+    icon:"📞",
+
+    title:"Ripoti & Msaada",
+
+    subtitle:
+        "Mtoto akiwa katika hatari, usikae kimya.",
+
+    body:`
+
+        <h2>Kwa nini kuripoti ni muhimu?</h2>
+
+        <p>
+            Taarifa kuhusu mtoto aliye katika hatari zinaweza
+            kusaidia mamlaka na wahusika wanaotoa huduma
+            kuchukua hatua za ulinzi na kumsaidia mtoto.
+        </p>
+
+        <h2>Wapi unaweza kutafuta msaada?</h2>
+
+        <ul>
+
+            <li>
+                Polisi au mamlaka nyingine zinazohusika
+                na usalama.
+            </li>
+
+            <li>
+                Maafisa wa Ustawi wa Jamii.
+            </li>
+
+            <li>
+                Shule na viongozi wanaohusika na ustawi
+                wa watoto.
+            </li>
+
+            <li>
+                Vituo vya afya kwa mahitaji ya kitabibu.
+            </li>
+
+            <li>
+                Taasisi na huduma zinazotambuliwa
+                zinazosaidia watoto.
+            </li>
+
+        </ul>
+
+        <div class="info-box">
+
+            <strong>
+                Katika hali ya dharura
+            </strong>
+
+            Ikiwa mtoto yuko katika hatari ya haraka,
+            tafuta msaada wa mamlaka husika au huduma
+            ya dharura iliyo karibu mara moja.
+
+        </div>
+
+        <h2>Unapomsikiliza mtoto</h2>
+
+        <ul>
+
+            <li>
+                Mpe nafasi ya kuzungumza.
+            </li>
+
+            <li>
+                Msikilize bila kumlaumu.
+            </li>
+
+            <li>
+                Mhakikishie kuwa amefanya jambo sahihi
+                kwa kutafuta msaada.
+            </li>
+
+            <li>
+                Usimlazimishe kurudia taarifa mara nyingi
+                bila sababu.
+            </li>
+
+            <li>
+                Tafuta msaada kutoka kwa wahusika wanaofaa.
+            </li>
+
+        </ul>
+
+    `
+},
+
+
+responsibility:{
+
+    icon:"👥",
+
+    title:"Wajibu wa Jamii",
+
+    subtitle:
+        "Kumlinda mtoto ni jukumu la kila mmoja wetu.",
+
+    body:`
+
+        <h2>Wazazi na walezi</h2>
+
+        <p>
+            Wazazi na walezi wana nafasi kubwa katika
+            kuhakikisha mtoto anapata malezi, upendo,
+            uangalizi, elimu na mazingira salama ya kukua.
+        </p>
+
+        <h2>Walimu</h2>
+
+        <p>
+            Walimu wanapaswa kusaidia kujenga mazingira
+            salama ya shule, kuwasikiliza watoto na kuchukua
+            hatua zinazofaa wanapogundua dalili za mtoto
+            kuwa katika hatari.
+        </p>
+
+        <h2>Jamii</h2>
+
+        <p>
+            Wanajamii wanaweza kusaidia kwa kutokubali
+            vitendo vya ukatili, kuelimisha wengine na
+            kutoa taarifa pale wanapoona mtoto yuko
+            katika mazingira hatarishi.
+        </p>
+
+        <h2>Serikali na taasisi</h2>
+
+        <p>
+            Taasisi zinazohusika na watoto zina wajibu wa
+            kuhakikisha mifumo ya ulinzi, sheria, huduma
+            na taratibu za kumsaidia mtoto zinapatikana
+            na kutekelezwa.
+        </p>
+
+        <div class="info-box">
+
+            <strong>
+                Ujumbe wa mwisho
+            </strong>
+
+            Mtoto salama leo ni jamii salama kesho.
+            Kumlinda mtoto ni wajibu wa kila mmoja wetu.
+
+        </div>
+
+    `
+}
+
+};
+
+
+/* =========================================================
+   RENDER TOPICS
+========================================================= */
+
+function renderTopics(list = topics){
+
+    const grid =
+        document.getElementById("topicGrid");
+
+    grid.innerHTML = "";
+
+
+    if(list.length === 0){
+
+        grid.innerHTML = `
+
+            <div
+                style="
+                    grid-column:1/-1;
+                    background:white;
+                    border:1px solid var(--border);
+                    border-radius:18px;
+                    padding:30px;
+                    text-align:center;
+                    color:#777;
+                "
+            >
+
+                🔍<br><br>
+
+                Hakuna mada iliyopatikana.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    list.forEach(topic => {
+
+        grid.innerHTML += `
+
+            <div
+                class="topic-card"
+                onclick="openContent('${topic.id}')"
+            >
+
+                <span class="topic-number">
+
+                    ${topic.number}
+
+                </span>
+
+
+                <div class="topic-icon">
+
+                    ${topic.icon}
+
+                </div>
+
+
+                <h4>
+
+                    ${topic.title}
+
+                </h4>
+
+
+                <p>
+
+                    ${topic.short}
+
+                </p>
+
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+renderTopics();
+
+
+/* =========================================================
+   START APP
+========================================================= */
+
+function startApp(){
+
+    document
+        .getElementById("welcomeScreen")
+        .style.display = "none";
+
+
+    document
+        .getElementById("mainApp")
+        .classList.add("active");
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"instant"
+    });
+
+}
+
+
+/* =========================================================
+   SHOW SCREEN
+========================================================= */
+
+function showScreen(id){
+
+    document
+        .querySelectorAll(".screen")
+        .forEach(screen => {
+
+            screen.classList.remove("active");
+
+        });
+
+
+    const target =
+        document.getElementById(id);
+
+
+    if(!target) return;
+
+
+    target.classList.add("active");
+
+
+    closeMenu();
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"instant"
+    });
+
+}
+
+
+/* =========================================================
+   OPEN CONTENT
+========================================================= */
+
+function openContent(id){
+
+    const data = contents[id];
+
+
+    if(!data) return;
+
+
+    const index =
+        topics.findIndex(
+            topic => topic.id === id
+        );
+
+
+    const previous =
+        topics[index - 1];
+
+
+    const next =
+        topics[index + 1];
+
+
+    let navigation = `
+
+        <div class="content-navigation">
+
+    `;
+
+
+    if(previous){
+
+        navigation += `
+
+            <button
+                onclick="openContent('${previous.id}')"
+            >
+
+                ← ${previous.title}
+
+            </button>
+
+        `;
+
+    }else{
+
+        navigation += `
+
+            <button disabled>
+
+                Mwanzo
+
+            </button>
+
+        `;
+
+    }
+
+
+    if(next){
+
+        navigation += `
+
+            <button
+                onclick="openContent('${next.id}')"
+            >
+
+                ${next.title} →
+
+            </button>
+
+        `;
+
+    }else{
+
+        navigation += `
+
+            <button disabled>
+
+                Mwisho
+
+            </button>
+
+        `;
+
+    }
+
+
+    navigation += `
+
+        </div>
+
+    `;
+
+
+    document
+        .getElementById("contentArea")
+        .innerHTML = `
+
+            <div class="content-hero">
+
+                <div class="content-hero-icon">
+
+                    ${data.icon}
+
+                </div>
+
+
+                <h1>
+
+                    ${data.title}
+
+                </h1>
+
+
+                <p>
+
+                    ${data.subtitle}
+
+                </p>
+
+            </div>
+
+
+            <article class="article">
+
+                ${data.body}
+
+            </article>
+
+
+            ${navigation}
+
+        `;
+
+
+    showScreen("contentScreen");
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"instant"
+    });
+
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+function searchTopics(){
+
+    const input =
+        document.getElementById("searchInput");
+
+
+    const keyword =
+        input.value
+            .toLowerCase()
+            .trim();
+
+
+    if(keyword === ""){
+
+        renderTopics();
+
+        return;
+
+    }
+
+
+    const filtered =
+        topics.filter(topic =>
+
+            topic.title
+                .toLowerCase()
+                .includes(keyword)
+
+            ||
+
+            topic.short
+                .toLowerCase()
+                .includes(keyword)
+
+        );
+
+
+    renderTopics(filtered);
+
+}
+
+
+/* =========================================================
+   SIDE MENU
+========================================================= */
+
+function openMenu(){
+
+    document
+        .getElementById("sideMenu")
+        .classList.add("open");
+
+
+    document
+        .getElementById("overlay")
+        .classList.add("show");
+
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+function closeMenu(){
+
+    document
+        .getElementById("sideMenu")
+        .classList.remove("open");
+
+
+    document
+        .getElementById("overlay")
+        .classList.remove("show");
+
+
+    document.body.style.overflow = "";
+
+}
+
+
+/* =========================================================
+   ACTIVE NAV
+========================================================= */
+
+function setActiveNav(button){
+
+    document
+        .querySelectorAll(".nav-item")
+        .forEach(item => {
+
+            item.classList.remove("active");
+
+        });
+
+
+    if(button){
+
+        button.classList.add("active");
+
+    }
+
+}
+
+
+/* =========================================================
+   CLOSE MENU WITH ESC
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Escape"){
+
+            closeMenu();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   PREVENT DOUBLE TAP ZOOM ON BUTTONS
+========================================================= */
+
+document
+    .querySelectorAll("button")
+    .forEach(button => {
+
+        button.style.touchAction = "manipulation";
+
+    });
+
+
+    function setActiveNav(button){
+
+    document
+        .querySelectorAll(".nav-item")
+        .forEach(item => {
+
+            item.classList.remove("active");
+
+        });
+
+    button.classList.add("active");
+
+}
+
+
+/* =========================================
+   SERVICE WORKER
+========================================= */
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", function () {
+
+        navigator.serviceWorker
+            .register("./sw.js")
+            .then(function () {
+
+                console.log("Service Worker registered successfully");
+
+            })
+            .catch(function (error) {
+
+                console.error(
+                    "Service Worker registration failed:",
+                    error
+                );
+
+            });
+
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>
